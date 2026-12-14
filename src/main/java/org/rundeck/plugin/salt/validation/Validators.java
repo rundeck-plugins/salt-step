@@ -41,8 +41,8 @@ public class Validators {
      * 
      * @param propertyName The name of the property that is being checked
      * @param propertyValue The value of the property that is being checked.
-     * @param reason A {@link com.dtolabs.rundeck.core.execution.workflow.steps.node.NodeStepFailure} for this this validation failure.
-     * @param nodeName The node this node step is executing against.
+     * @param reason The failure reason to report for this validation failure.
+     * @param entry The node this node step is executing against.
      */ 
     public static void checkNotEmpty(String propertyName, String propertyValue, FailureReason reason, INodeEntry entry)
             throws SaltStepValidationException {

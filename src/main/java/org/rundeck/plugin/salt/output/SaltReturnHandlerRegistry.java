@@ -149,6 +149,8 @@ public class SaltReturnHandlerRegistry {
     protected void configureFromInputStream(InputStream is) {
         LoaderOptions loaderOptions = new LoaderOptions();
         loaderOptions.setAllowDuplicateKeys(false);
+        // snakeyaml 2 rejects global tags by default; only allow this plugin's own handler classes.
+        loaderOptions.setTagInspector(tag -> tag.getClassName().startsWith("org.rundeck.plugin.salt.output."));
         Yaml yaml = new Yaml(new CustomClassLoaderConstructor(getClass().getClassLoader(), loaderOptions));
         Map<String, Object> document = (Map<String, Object>) yaml.load(is);
         if (document == null || !document.containsKey(HANDLER_MAPPINGS_KEY)) {

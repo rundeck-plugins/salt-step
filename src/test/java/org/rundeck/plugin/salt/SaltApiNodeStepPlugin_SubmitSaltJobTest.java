@@ -239,7 +239,7 @@ public class SaltApiNodeStepPlugin_SubmitSaltJobTest extends AbstractSaltApiNode
     protected void setupSaltApiResponse(SaltApiResponseOutput output) throws SaltApiException {
         SaltInteractionHandler interactionHandler = Mockito.mock(SaltInteractionHandler.class);
         Mockito.when(latestCapability.getSaltInteractionHandler()).thenReturn(interactionHandler);
-        Mockito.when(interactionHandler.extractOutputForJobSubmissionResponse(Mockito.anyString())).thenReturn(output);
+        Mockito.when(interactionHandler.extractOutputForJobSubmissionResponse(Mockito.nullable(String.class))).thenReturn(output);
     }
     
     protected void setupGoodSaltApiResponse() throws SaltApiException {
